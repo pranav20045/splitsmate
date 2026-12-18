@@ -59,8 +59,9 @@ export const ExpenseList = ({
                     <div style={{ fontWeight: 600, fontSize: '1rem' }}>{expense.description}</div>
                     <div className="muted">
                       Paid by <strong>{expense.paidBy?.name || 'Member'}</strong> • {dateStr} •{' '}
-                      <span style={{ textTransform: 'capitalize' }}>{expense.splitType}</span> split (
-                      {expense.splits?.length || 0})
+                      <span style={{ textTransform: 'capitalize' }}>{expense.splitType}</span> split •{' '}
+                      Split among {expense.splits?.length || 0}{' '}
+                      {(expense.splits?.length || 0) === 1 ? 'member' : 'members'}
                     </div>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>

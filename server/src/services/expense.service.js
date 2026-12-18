@@ -32,7 +32,7 @@ export const createExpense = async ({ group, userId, payload }) => {
   assertGroupMembers(
     group,
     computedSplits.map((s) => s.user),
-    splitType === 'equal' ? 'participants' : 'splits'
+    participants ? 'participants' : 'splits'
   );
 
   const expense = await Expense.create({
@@ -100,7 +100,7 @@ export const updateExpense = async ({ expenseId, userId, payload }) => {
   assertGroupMembers(
     group,
     computedSplits.map((s) => s.user),
-    splitType === 'equal' ? 'participants' : 'splits'
+    participants ? 'participants' : 'splits'
   );
 
   expense.description = description;

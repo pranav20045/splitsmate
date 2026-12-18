@@ -7,6 +7,10 @@ const splitSchema = new mongoose.Schema(
       ref: 'User',
       required: true,
     },
+    value: {
+      type: Number,
+      default: null,
+    },
     share: {
       type: Number,
       required: true,
@@ -50,7 +54,7 @@ const expenseSchema = new mongoose.Schema(
     },
     splitType: {
       type: String,
-      enum: ['equal', 'exact'],
+      enum: ['equal', 'exact', 'percentage', 'shares'],
       required: true,
     },
     splits: {

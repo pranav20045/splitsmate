@@ -41,3 +41,30 @@ export const paiseToRupeesInput = (paise) => {
   if (!Number.isFinite(paise)) return '';
   return (paise / 100).toFixed(2);
 };
+
+/**
+ * Converts a percentage string/number (up to 2 decimals) to integer basis points (50.00% -> 5000).
+ * Returns NaN for invalid or negative inputs.
+ * @param {string | number} percent
+ * @returns {number}
+ */
+export const percentToBasisPoints = (percent) => {
+  if (percent === '' || percent === null || percent === undefined) {
+    return NaN;
+  }
+  const num = Number(percent);
+  if (!Number.isFinite(num) || num < 0) {
+    return NaN;
+  }
+  return Math.round(num * 100);
+};
+
+/**
+ * Converts integer basis points to a percentage string for form inputs (5000 -> "50.00").
+ * @param {number} bps
+ * @returns {string}
+ */
+export const basisPointsToPercentInput = (bps) => {
+  if (!Number.isFinite(bps)) return '';
+  return (bps / 100).toFixed(2);
+};
